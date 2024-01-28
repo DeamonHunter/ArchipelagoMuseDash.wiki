@@ -27,19 +27,21 @@ So lets open the above dll in dotPeek.
 
 This ends up showing all of the classes and namespaces similar to how a typical c# project is structured. This should let you find similar files, and also lets you do a basic search.
 
-That being said... if you try to go to any class, you will find that once decompiled, the classes will be basically unreadible
+That being said... if you try to go to any class, you will find that once decompiled, the classes will be hard to read.
 
 ![dotPeek64_l8NLBpMB4T](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/7f1f9950-ee0b-48d9-9713-e9be135f08c6)
 
+(Above shows 3 properties and all the functions, but does not show the types, and the names can be hard to parse.)
+
 ### Getting Readible Code
 1. Download [CPP2IL](https://github.com/SamboyCoding/Cpp2IL/releases/tag/2022.0.7) exe and move it into a folder on its own.
-  - Note: This tutorial is working with Milestone 2022.0.7. Newer versions are rewriting code, and thus do not have exactly the same steps to get readible code. (If its possible yet.)
+    - Note: This tutorial is working with Milestone 2022.0.7. Newer versions are rewriting code, and thus do not have exactly the same steps to get readible code. (If its possible yet.)
 2. Open a command prompt and navigate to the folder. 
-  - In Windows 10 you can shift+right click the folder and select `Open Powershell Window here`.
+    - In Windows 10 you can shift+right click the folder and select `Open Powershell Window here`.
 3. Type the following prompt out: `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" --experimental-enable-il-to-assembly-please --throw-safety-out-the-window`
-  - The command `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" ---just-give-me-dlls-asap-dammit` should also work (and is faster), but is also possibly more unstable.
-  - This step seems to require having Melon Loader be run first.
-  - Note you can avoid typing out the exe name by using tab to Auto complete it after a couple letters.
+    - The command `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" ---just-give-me-dlls-asap-dammit` should also work (and is faster), but is also possibly more unstable.
+    - This step seems to require having Melon Loader be run first.
+    - Note you can avoid typing out the exe name by using tab to Auto complete it after a couple letters.
 
 After letting it run for a while, if you managed to type out the correct command, it will spit out a folder next to the exe with completely new DLL files.
 

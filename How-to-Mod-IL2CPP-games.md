@@ -67,6 +67,7 @@ Where it failed to decompile code at all. You will have to guess what the functi
 The more complex a function is, the more likely it is to have issues within it. For example, some issues I have found with decompiled code are:
 - For loops can go missing. Not very typical but can happen.
   - On reading this function it seems like it only deletes one, albeit weirdly with an index. However it actually deletes all files within the folder.
+
 ![dotPeek64_4818376WFv](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/1bf9d0e6-5be6-4ba0-bd18-9fd83897f67f)
 
 - If statement values can just appear out of nowhere with values such as `arg1`. You will have to guess where they came from.

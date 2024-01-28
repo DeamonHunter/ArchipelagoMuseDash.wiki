@@ -9,12 +9,12 @@ This is a quick tutorial on how I go about modding Muse Dash, a game that's expo
 # Tutorial
 ### Installation
 1. Make sure you have installed .net 6 to your system and have configured your favourite IDE to work with it. [.net 6 Downloads](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-  - You will be needing the SDK to build for Melonloader.
+    - You will be needing the SDK to build for Melonloader.
 2. Install Melon Loader to the game. Recommend using the [Automated Installation](https://melonwiki.xyz/#/?id=automated-installation) method.
-  - I recommend the latest version, unless there are issues running it.
+    - I recommend the latest version, unless there are issues running it.
 3. Run the game once after installing Melon Loader so it create dll files.
 4. Work through [Melon Loader Quick Start Tutorial](https://melonwiki.xyz/#/modders/quickstart).
-  - As this is a tutorial for IL2CPP games. You want to make a `Class Library` with `.net 6`. How to go about this depends on your IDE however.
+    - As this is a tutorial for IL2CPP games. You want to make a `Class Library` with `.net 6`. How to go about this depends on your IDE however.
 
 ### Opening the DLL
 At this point, you should have a melon loader mod. You will likely want to add a reference to the dll at `[Game_Path]/MelonLoader/Il2CppAssemblies/Assembly-CSharp.dll` as this should include most of the core classes used within the game.
@@ -34,14 +34,15 @@ That being said... if you try to go to any class, you will find that once decomp
 (Above shows 3 properties and all the functions, but does not show the types, and the names can be hard to parse.)
 
 ### Getting Readible Code
+Note: This step seems to require having Melon Loader be run first. Unsure if Bepinex can also run this step as is. It likely can however
+
 1. Download [CPP2IL](https://github.com/SamboyCoding/Cpp2IL/releases/tag/2022.0.7) exe and move it into a folder on its own.
     - Note: This tutorial is working with Milestone 2022.0.7. Newer versions are rewriting code, and thus do not have exactly the same steps to get readible code. (If its possible yet.)
 2. Open a command prompt and navigate to the folder. 
     - In Windows 10 you can shift+right click the folder and select `Open Powershell Window here`.
 3. Type the following prompt out: `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" --experimental-enable-il-to-assembly-please --throw-safety-out-the-window`
-    - The command `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" ---just-give-me-dlls-asap-dammit` should also work (and is faster), but is also possibly more unstable.
-    - This step seems to require having Melon Loader be run first.
-    - Note you can avoid typing out the exe name by using tab to Auto complete it after a couple letters.
+    - The command `.\Cpp2Il-2022.0.7-Windows.exe  --game-path "Path To Folder container Game.exe here" --just-give-me-dlls-asap-dammit` should also work (and is faster), but is also possibly more unstable.
+    - Note you can avoid typing out the exe name by using tab to Auto complete it after a couple letters. 
 
 After letting it run for a while, if you managed to type out the correct command, it will spit out a folder next to the exe with completely new DLL files.
 

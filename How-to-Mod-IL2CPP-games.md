@@ -45,19 +45,25 @@ After letting it run for a while, if you managed to type out the correct command
 
 If you navigate into that folder you should find a new `Assembly-CSharp.dll` inside it. Open that up in dotPeek. (Note: Dotpeek keeps all dlls open all the time. You may want to first right click the old dll in the list view, and select remove item from list first so you don't confuse the 2 dlls.)
 
-You should mostly see the exact same things. However when you go to see a file you should now see much cleaner decompilations! And with this process, you can now see the code of many functions within the project.
+You should mostly see the exact same things. However when you go to see a file you should now see much cleaner decompilations! 
 
 ![dotPeek64_uHg6T9Kd1L](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/f1bfa61a-f5e9-49c2-a095-b4596a4ad7c9)
+
+And with this process, you get the added benefit of being able to see the code within functions within the project.
+
+![image](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/9941f79f-2bed-40f5-aa02-d856bede0468)
 
 ### Caveats
 
 The above system is not perfect. You will frequently run into functions like this:
-[]
+
+![dotPeek64_SrSvgo1H3Q](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/61660ee2-e3ea-4939-ab5e-39674a05a34b)
+
 Where it failed to decompile code at all. You will have to guess what the function does based on context.
 
 The more complex a function is, the more likely it is to have issues within it. For example, some issues I have found with decompiled code are:
 - For loops can go missing. Not very typical but can happen.
-  - Here's a func that deletes all files within the save folder. On reading it seems like it only deletes one.
+  - On reading this function it seems like it only deletes one, albeit weirdly with an index. However it actually deletes all files within the folder.
 ![dotPeek64_4818376WFv](https://github.com/DeamonHunter/ArchipelagoMuseDash/assets/7556376/1bf9d0e6-5be6-4ba0-bd18-9fd83897f67f)
 
 - If statement values can just appear out of nowhere with values such as `arg1`. You will have to guess where they came from.
